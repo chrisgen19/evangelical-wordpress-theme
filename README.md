@@ -1,36 +1,42 @@
 # Evangelical WordPress Theme
 
-A simple, clean WordPress theme.
+A warm, intellectual WordPress theme designed for faith and culture content. Built with Crimson Pro + Inter typography, a sage green and parchment color palette, and a scripture-focused aesthetic.
 
 ## Features
 
-- Responsive layout
-- Primary navigation menu
-- Sidebar with widget support
+- Dedicated homepage layout with hero post, trending sidebar, card grid, scripture quote, deep dives, and newsletter section
+- Sticky navigation bar with animated mobile hamburger menu
+- Responsive design (900px and 600px breakpoints)
+- 3 configurable menu locations (Primary, Footer Explore, Footer About)
 - Post thumbnails (featured images)
-- Custom logo support
+- Reading time estimates on posts
+- Google Fonts (Crimson Pro, Inter)
+- Sidebar with widget support
 - Comments support
 - 404 error page with search
 
 ## Template Files
 
-- `index.php` - Main template
-- `header.php` - Site header and navigation
-- `footer.php` - Site footer
-- `sidebar.php` - Widget sidebar
-- `single.php` - Single post view
+- `front-page.php` - Homepage layout (hero, cards, scripture, deep dives, newsletter)
+- `index.php` - Blog post listing
+- `single.php` - Single post view with category tag and reading time
 - `page.php` - Static page view
+- `header.php` - Sticky navbar with logo, menu, and action buttons
+- `footer.php` - 3-column footer (brand, explore, about)
+- `sidebar.php` - Widget sidebar
 - `404.php` - Page not found
 - `comments.php` - Comments display
-- `functions.php` - Theme setup and configuration
-- `style.css` - Theme styles
+- `functions.php` - Theme setup, fonts, menus, scripts, reading time helper
 
 ## Setup
 
 1. Place this folder in `wp-content/themes/`
 2. Go to **Appearance > Themes** in WP Admin
 3. Activate the **Evangelical** theme
-4. Set up your menu under **Appearance > Menus** (assign to "Primary Menu")
+4. Set up your menus under **Appearance > Menus**:
+   - **Primary Menu** - Main navigation in the header
+   - **Footer Explore** - Links in the footer "Explore" column
+   - **Footer About** - Links in the footer "About" column
 5. Add widgets under **Appearance > Widgets**
 
 ## Development
@@ -64,15 +70,16 @@ npm run sass:watch
 ```
 sass/
 ├── style.scss          Main entry file (WP theme header + imports)
-├── _variables.scss     Colors, fonts, breakpoints
-├── _base.scss          Reset & base styles
-├── _layout.scss        Site layout, container
-├── _header.scss        Header & navigation
-├── _content.scss       Posts, pages, pagination, 404
+├── _variables.scss     Design tokens (palette, fonts, shadows, breakpoints)
+├── _base.scss          Reset & base styles (Crimson Pro body, parchment bg)
+├── _layout.scss        Container, section spacing, utility classes (tags, meta)
+├── _header.scss        Sticky navbar, logo, nav links, donate button, hamburger
+├── _content.scss       Hero, card grid, scripture, deep dives, posts, pagination
 ├── _sidebar.scss       Widget area
-├── _footer.scss        Footer
+├── _footer.scss        3-column footer grid
 ├── _comments.scss      Comments area
-└── _responsive.scss    Media queries
+├── _newsletter.scss    Newsletter section with email form
+└── _responsive.scss    Mobile menu, grid collapses (900px / 600px)
 ```
 
 > **Note:** Do not edit `style.css` directly. Edit the `.scss` files in `sass/` and compile.
