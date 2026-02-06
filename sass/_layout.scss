@@ -1,21 +1,90 @@
 @use 'variables' as *;
 
-.site {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+.container {
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 24px;
 }
 
+.section-spacing {
+    padding: 90px 0;
+}
+
+// Tags
+.tag {
+    display: inline-block;
+    font-family: $font-sans;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $accent;
+    background: $accent-light;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+}
+
+// Section Headers
+.h-section {
+    font-family: $font-sans;
+    font-size: 1.5rem;
+    color: $ink;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.link-arrow {
+    font-family: $font-sans;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $gold;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    &:hover {
+        gap: 10px;
+        color: $accent;
+    }
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 50px;
+    border-bottom: 2px solid $line;
+    padding-bottom: 20px;
+}
+
+// Meta info
+.meta {
+    font-family: $font-sans;
+    font-size: 0.85rem;
+    color: #888;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.meta-sep {
+    width: 4px;
+    height: 4px;
+    background: $gold;
+    border-radius: 50%;
+}
+
+// Site content wrapper for non-homepage templates
 .site-content {
-    flex: 1;
     max-width: $container-max-width;
     width: 100%;
     margin: 0 auto;
-    padding: $content-padding;
-    display: flex;
-    gap: $gap;
+    padding: 60px 24px;
 }
 
 .content-area {
-    flex: 1;
+    max-width: 720px;
 }

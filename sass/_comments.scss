@@ -7,6 +7,7 @@
 .comments-title {
     font-size: 1.4rem;
     margin-bottom: 20px;
+    color: $ink;
 }
 
 .comment-list {
@@ -16,15 +17,17 @@
 .comment-body {
     padding: 15px;
     margin-bottom: 15px;
-    background: $color-bg-light;
-    border-radius: 4px;
+    background: $paper-dark;
+    border-radius: $radius;
 }
 
 .comment-author .fn {
     font-weight: bold;
+    color: $ink;
 }
 
 .comment-metadata {
+    font-family: $font-sans;
     font-size: 0.8rem;
-    color: $color-text-light;
+    color: #888;
 }

@@ -1,54 +1,106 @@
 @use 'variables' as *;
 
-.site-header {
-    background-color: $color-primary;
-    color: $color-white;
+.navbar {
+    background: $white;
+    border-bottom: 1px solid $line;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     padding: 20px 0;
+}
 
-    .container {
-        max-width: $container-max-width;
-        margin: 0 auto;
-        padding: 0 20px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: $font-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: $ink;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 1002;
+
+    &::before {
+        content: '✝';
+        font-size: 1.2rem;
+        color: $gold;
+        font-weight: normal;
     }
 }
 
-.site-branding {
-    .site-title {
-        font-size: 1.8rem;
-        margin: 0;
-
-        a {
-            color: $color-white;
-            text-decoration: none;
-        }
-    }
-
-    .site-description {
-        font-size: 0.9rem;
-        color: $color-description;
-        margin-top: 4px;
-    }
+.nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    margin-left: 40px;
 }
 
-.main-navigation {
-    ul {
-        list-style: none;
-        display: flex;
-        gap: 20px;
-    }
+.nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
 
     a {
-        color: $color-light-gray;
-        font-size: 0.95rem;
-        padding: 5px 0;
+        font-family: $font-sans;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: $charcoal;
 
         &:hover {
-            color: $color-white;
-            text-decoration: none;
-            border-bottom: 2px solid $color-white;
+            color: $accent;
         }
     }
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-login {
+    font-family: $font-sans;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $ink;
+}
+
+.donate-btn {
+    background: $accent;
+    color: white;
+    font-family: $font-sans;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: $radius;
+
+    &:hover {
+        background: $accent-dark;
+    }
+}
+
+// Mobile hamburger
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1002;
+    padding: 10px;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 2px;
+    margin: 5px auto;
+    background-color: $ink;
+    transition: all 0.3s ease-in-out;
 }

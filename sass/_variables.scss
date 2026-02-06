@@ -1,28 +1,36 @@
-// Colors
-$color-primary: #2c3e50;
-$color-primary-dark: #1a252f;
-$color-link: #0073aa;
-$color-link-hover: #005177;
-$color-text: #333;
-$color-text-light: #777;
-$color-text-medium: #555;
-$color-white: #fff;
-$color-light-gray: #ecf0f1;
-$color-border: #eee;
-$color-bg-light: #f9f9f9;
-$color-bg-gray: #f0f0f0;
-$color-description: #bdc3c7;
+// ═══════════════════════════════
+// DESIGN TOKENS
+// Vibe: Warm, Intellectual, Approachable, Scripture-focused
+// ═══════════════════════════════
+
+// Palette
+$ink: #2C3E50;
+$charcoal: #4A5568;
+$paper: #FDFBF7;
+$paper-dark: #F3F0E9;
+$white: #ffffff;
+
+// Accents
+$accent: #3F6253;
+$accent-light: #E8F0EB;
+$accent-dark: #2F4A3F;
+$gold: #C5A065;
+
+// Borders
+$line: #E2E0D6;
 
 // Typography
-$font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-$font-size-base: 16px;
-$line-height-base: 1.6;
+$font-serif: 'Crimson Pro', serif;
+$font-sans: 'Inter', sans-serif;
 
-// Layout
-$container-max-width: 1200px;
-$sidebar-width: 300px;
-$content-padding: 30px 20px;
-$gap: 30px;
+// Effects
+$shadow-subtle: 0 4px 20px rgba(63, 98, 83, 0.06);
+$shadow-hover: 0 15px 30px rgba(63, 98, 83, 0.12);
+$radius: 6px;
 
 // Breakpoints
-$breakpoint-tablet: 768px;
+$breakpoint-tablet: 900px;
+$breakpoint-mobile: 600px;
+
+// Layout
+$container-max-width: 1080px;

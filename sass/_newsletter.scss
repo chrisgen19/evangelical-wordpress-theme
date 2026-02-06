@@ -1,0 +1,40 @@
+@use 'variables' as *;
+
+.newsletter-section {
+    background: $paper-dark;
+    text-align: center;
+    padding: 80px 0;
+
+    h3 {
+        font-size: 2rem;
+        font-family: $font-serif;
+        color: $ink;
+        margin-bottom: 16px;
+    }
+}
+
+.input-group {
+    display: flex;
+    justify-content: center;
+    max-width: 500px;
+    margin: 30px auto 0;
+
+    input {
+        padding: 16px;
+        border: 1px solid #ccc;
+        border-radius: 4px 0 0 4px;
+        width: 100%;
+        font-family: $font-sans;
+    }
+
+    button {
+        background: $ink;
+        color: white;
+        border: none;
+        padding: 0 30px;
+        border-radius: 0 4px 4px 0;
+        cursor: pointer;
+        font-weight: 600;
+        font-family: $font-sans;
+    }
+}

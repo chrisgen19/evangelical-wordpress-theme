@@ -8,13 +8,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Theme setup.
  */
 function evangelical_setup() {
-    // Add title tag support
     add_theme_support( 'title-tag' );
-
-    // Add post thumbnail support
     add_theme_support( 'post-thumbnails' );
 
-    // Add custom logo support
     add_theme_support( 'custom-logo', array(
         'height'      => 100,
         'width'       => 300,
@@ -22,7 +18,6 @@ function evangelical_setup() {
         'flex-width'  => true,
     ) );
 
-    // Add HTML5 support
     add_theme_support( 'html5', array(
         'search-form',
         'comment-form',
@@ -31,9 +26,10 @@ function evangelical_setup() {
         'caption',
     ) );
 
-    // Register navigation menus
     register_nav_menus( array(
-        'primary' => esc_html__( 'Primary Menu', 'evangelical' ),
+        'primary'        => esc_html__( 'Primary Menu', 'evangelical' ),
+        'footer-explore' => esc_html__( 'Footer Explore', 'evangelical' ),
+        'footer-about'   => esc_html__( 'Footer About', 'evangelical' ),
     ) );
 }
 add_action( 'after_setup_theme', 'evangelical_setup' );
@@ -42,12 +38,24 @@ add_action( 'after_setup_theme', 'evangelical_setup' );
  * Enqueue styles and scripts.
  */
 function evangelical_scripts() {
-    wp_enqueue_style( 'evangelical-style', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+    // Google Fonts
+    wp_enqueue_style(
+        'evangelical-google-fonts',
+        'https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap',
+        array(),
+        null
+    );
+
+    // Theme stylesheet
+    wp_enqueue_style( 'evangelical-style', get_stylesheet_uri(), array( 'evangelical-google-fonts' ), wp_get_theme()->get( 'Version' ) );
+
+    // Mobile navigation
+    wp_enqueue_script( 'evangelical-navigation', get_template_directory_uri() . '/js/navigation.js', array(), wp_get_theme()->get( 'Version' ), true );
 }
 add_action( 'wp_enqueue_scripts', 'evangelical_scripts' );
 
 /**
- * Register widget area (sidebar).
+ * Register widget area.
  */
 function evangelical_widgets_init() {
     register_sidebar( array(
@@ -61,3 +69,17 @@ function evangelical_widgets_init() {
     ) );
 }
 add_action( 'widgets_init', 'evangelical_widgets_init' );
+
+/**
+ * Estimate reading time for current post.
+ */
+function evangelical_reading_time() {
+    $content    = get_post_field( 'post_content', get_the_ID() );
+    $word_count = str_word_count( wp_strip_all_tags( $content ) );
+    $minutes    = max( 1, ceil( $word_count / 250 ) );
+
+    return sprintf(
+        esc_html( _n( '%d min read', '%d min read', $minutes, 'evangelical' ) ),
+        $minutes
+    );
+}

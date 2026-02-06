@@ -8,38 +8,33 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<div id="page" class="site">
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo">
+                <?php bloginfo( 'name' ); ?>
+            </a>
 
-    <header id="masthead" class="site-header">
-        <div class="container">
-            <div class="site-branding">
-                <?php if ( has_custom_logo() ) : ?>
-                    <?php the_custom_logo(); ?>
-                <?php endif; ?>
+            <button class="mobile-menu-btn" aria-label="<?php esc_attr_e( 'Toggle menu', 'evangelical' ); ?>">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
 
-                <h1 class="site-title">
-                    <a href="<?php echo esc_url( home_url( '/' ) ); ?>">
-                        <?php bloginfo( 'name' ); ?>
-                    </a>
-                </h1>
-
-                <?php
-                $evangelical_description = get_bloginfo( 'description', 'display' );
-                if ( $evangelical_description ) : ?>
-                    <p class="site-description"><?php echo $evangelical_description; ?></p>
-                <?php endif; ?>
-            </div>
-
-            <nav id="site-navigation" class="main-navigation">
+            <div class="nav-menu">
                 <?php
                 wp_nav_menu( array(
                     'theme_location' => 'primary',
                     'menu_id'        => 'primary-menu',
+                    'menu_class'     => 'nav-links',
+                    'container'      => false,
+                    'items_wrap'     => '<ul id="%1$s" class="%2$s">%3$s</ul>',
                     'fallback_cb'    => 'wp_page_menu',
                 ) );
                 ?>
-            </nav>
+                <div class="nav-actions">
+                    <a href="#" class="nav-login"><?php esc_html_e( 'Log In', 'evangelical' ); ?></a>
+                    <a href="#" class="donate-btn"><?php esc_html_e( 'Partner With Us', 'evangelical' ); ?></a>
+                </div>
+            </div>
         </div>
-    </header>
-
-    <div id="content" class="site-content">
+    </nav>

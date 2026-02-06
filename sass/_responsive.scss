@@ -1,22 +1,95 @@
 @use 'variables' as *;
 
 @media (max-width: $breakpoint-tablet) {
-    .site-header .container {
-        flex-direction: column;
-        text-align: center;
+    // Mobile Menu
+    .mobile-menu-btn {
+        display: block;
     }
 
-    .main-navigation ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        margin-top: 10px;
-    }
-
-    .site-content {
-        flex-direction: column;
-    }
-
-    .widget-area {
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
         width: 100%;
+        background: $white;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+        transform: translateX(100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1001;
+        margin-left: 0;
+        padding: 40px;
+
+        &.active {
+            transform: translateX(0);
+        }
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        font-size: 1.2rem;
+    }
+
+    .nav-actions {
+        flex-direction: column;
+    }
+
+    // Hamburger animation
+    .mobile-menu-btn.active {
+        .bar:nth-child(2) {
+            opacity: 0;
+        }
+        .bar:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .bar:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+    }
+
+    // Layout
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar-list {
+        border-left: none;
+        padding-left: 0;
+        margin-top: 40px;
+        border-top: 1px solid $line;
+        padding-top: 40px;
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .editor-item {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .editor-thumb {
+        order: -1;
+        height: 200px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: $breakpoint-mobile) {
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-card-lg h1 {
+        font-size: 2rem;
     }
 }

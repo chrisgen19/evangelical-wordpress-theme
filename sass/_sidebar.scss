@@ -1,7 +1,7 @@
 @use 'variables' as *;
 
 .widget-area {
-    width: $sidebar-width;
+    width: 300px;
     flex-shrink: 0;
 }
 
@@ -10,10 +10,12 @@
 }
 
 .widget-title {
+    font-family: $font-sans;
     font-size: 1.1rem;
     margin-bottom: 10px;
     padding-bottom: 8px;
-    border-bottom: 2px solid $color-primary;
+    border-bottom: 2px solid $accent;
+    color: $ink;
 }
 
 .widget ul {
@@ -21,6 +23,6 @@
 
     li {
         padding: 5px 0;
-        border-bottom: 1px solid $color-border;
+        border-bottom: 1px solid $line;
     }
 }

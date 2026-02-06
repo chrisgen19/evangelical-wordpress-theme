@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veritas — Faith & Culture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ═══════════════════════════════
+       THEOLOGICAL THEME SETTINGS
+       Vibe: Warm, Intellectual, Approachable, Scripture-focused
+    ═══════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      /* Palette: Earthy, Calm, Reflective */
+      --ink: #2C3E50;         /* Deep slate blue/grey instead of pure black */
+      --charcoal: #4A5568;    /* Softer body text */
+      --paper: #FDFBF7;       /* Warm parchment white */
+      --paper-dark: #F3F0E9;  /* Darker beige for contrast */
+      --white: #ffffff;
+      
+      /* Accents */
+      --accent: #3F6253;      /* Sage/Hunter Green - grounded, organic */
+      --accent-light: #E8F0EB; 
+      --gold: #C5A065;        /* Muted gold for theological emphasis */
+      
+      --line: #E2E0D6;
+
+      /* Typography */
+      --font-serif: 'Crimson Pro', serif;  /* Excellent for long-form theology */
+      --font-sans: 'Inter', sans-serif;    /* Clean, modern UI */
+
+      /* Effects */
+      --shadow-subtle: 0 4px 20px rgba(63, 98, 83, 0.06);
+      --shadow-hover: 0 15px 30px rgba(63, 98, 83, 0.12);
+      --radius: 6px;
+    }
+
+    body {
+      font-family: var(--font-serif);
+      background-color: var(--paper);
+      color: var(--charcoal);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      font-size: 18px; /* Slightly larger for readability */
+    }
+
+    a { color: inherit; text-decoration: none; transition: all 0.2s ease; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    /* ═══════════════════════════════
+       UTILITY CLASSES
+    ═══════════════════════════════ */
+    .container {
+      max-width: 1080px; /* Slightly tighter measure for reading focus */
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-spacing { padding: 90px 0; }
+
+    /* Tags: Clean, pill-shaped, muted */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 10px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    /* Typography Utilities */
+    .h-section {
+      font-family: var(--font-sans); /* Modern header for contrast */
+      font-size: 1.5rem;
+      color: var(--ink);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    
+    .link-arrow {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .link-arrow:hover { gap: 10px; color: var(--accent); }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 50px;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 20px;
+    }
+
+    /* ═══════════════════════════════
+       NAVIGATION: Minimal & centered
+    ═══════════════════════════════ */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 20px 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1002; /* Above mobile menu */
+    }
+    /* A subtle cross or book icon concept using CSS/text */
+    .logo::before {
+      content: '✝'; 
+      font-size: 1.2rem; 
+      color: var(--gold);
+      font-weight: normal;
+    }
+
+    /* UPDATED: Navigation Wrapper 
+       Wraps Links + Actions to slide them together on mobile
+    */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1; /* Takes up remaining space to push items correctly */
+      margin-left: 40px; /* Spacing from Logo */
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+    
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .donate-btn {
+      background: var(--accent);
+      color: white;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+    }
+    .donate-btn:hover { background: #2F4A3F; }
+
+    /* Mobile Menu Button - Styled as bars for animation */
+    .mobile-menu-btn { 
+      display: none; 
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 1002;
+      padding: 10px;
+    }
+    .bar {
+      display: block;
+      width: 25px;
+      height: 2px;
+      margin: 5px auto;
+      background-color: var(--ink);
+      transition: all 0.3s ease-in-out;
+    }
+
+    /* ═══════════════════════════════
+       HERO SECTION
+    ═══════════════════════════════ */
+    .hero {
+      padding-top: 60px;
+      padding-bottom: 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* Main Article */
+    .hero-card-lg {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-image-container {
+      height: 400px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #eee;
+      position: relative;
+    }
+
+    .hero-card-lg h1 {
+      font-size: 2.8rem;
+      line-height: 1.15;
+      color: var(--ink);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .hero-card-lg p {
+      font-size: 1.15rem;
+      color: var(--charcoal);
+      opacity: 0.9;
+      max-width: 95%;
+    }
+
+    .meta {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: #888;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .meta-sep { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; }
+
+    /* Sidebar List */
+    .sidebar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-left: 1px solid var(--line);
+      padding-left: 40px;
+    }
+
+    .sidebar-header {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .sidebar-card {
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .sidebar-card:first-of-type { padding-top: 0; }
+    .sidebar-card:last-child { border-bottom: none; }
+
+    .sidebar-card h3 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .sidebar-card h3:hover { color: var(--accent); }
+
+    /* ═══════════════════════════════
+       FEATURED GRID (Devotionals)
+    ═══════════════════════════════ */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-img {
+      height: 200px;
+      overflow: hidden;
+      background: var(--paper-dark);
+    }
+    
+    .card-body {
+      padding: 28px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .card-excerpt {
+      font-size: 1rem;
+      color: var(--charcoal);
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    /* ═══════════════════════════════
+       QUOTE / SCRIPTURE BREAK
+    ═══════════════════════════════ */
+    .scripture-section {
+      background: var(--accent);
+      color: white;
+      text-align: center;
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .verse-text {
+      font-size: 2rem;
+      font-style: italic;
+      max-width: 800px;
+      margin: 0 auto 20px;
+      font-family: var(--font-serif);
+      line-height: 1.4;
+    }
+
+    .verse-ref {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ═══════════════════════════════
+       ESSAYS LIST
+    ═══════════════════════════════ */
+    .editor-item {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 60px;
+      margin-bottom: 60px;
+      align-items: center;
+      padding-bottom: 60px;
+      border-bottom: 1px solid var(--line);
+    }
+    .editor-item:last-child { border-bottom: none; }
+
+    .editor-content { order: 1; }
+    .editor-thumb { order: 2; height: 220px; border-radius: var(--radius); overflow: hidden; }
+
+    .editor-content h3 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .editor-content p {
+      font-size: 1.1rem;
+      color: var(--charcoal);
+      margin-bottom: 16px;
+      max-width: 90%;
+    }
+
+    /* ═══════════════════════════════
+       NEWSLETTER (Minimal)
+    ═══════════════════════════════ */
+    .newsletter-section {
+      background: var(--paper-dark);
+      text-align: center;
+      padding: 80px 0;
+    }
+    
+    .input-group {
+      display: flex;
+      justify-content: center;
+      max-width: 500px;
+      margin: 30px auto 0;
+    }
+
+    .input-group input {
+      padding: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px 0 0 4px;
+      width: 100%;
+      font-family: var(--font-sans);
+    }
+
+    .input-group button {
+      background: var(--ink);
+      color: white;
+      border: none;
+      padding: 0 30px;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* ═══════════════════════════════
+       FOOTER
+    ═══════════════════════════════ */
+    footer {
+      background: var(--ink);
+      color: #a0aec0;
+      padding: 80px 0 40px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand p {
+      margin-top: 16px;
+      max-width: 320px;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      color: var(--white);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 12px; }
+    .footer-col a:hover { color: var(--gold); }
+
+    /* ═══════════════════════════════
+       PLACEHOLDERS (Abstract/Nature)
+    ═══════════════════════════════ */
+    .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 500; letter-spacing:0.05em; color: rgba(255,255,255,0.7); font-family: var(--font-sans); text-transform: uppercase; font-size: 0.75rem; }
+    .ph-hero { background: #556B63; } /* Muted Green */
+    .ph-1 { background: #8C7B70; }    /* Warm Grey */
+    .ph-2 { background: #C5A065; }    /* Gold */
+    .ph-3 { background: #4A5568; }    /* Slate */
+    
+    /* ═══════════════════════════════
+       RESPONSIVE & MOBILE MENU LOGIC
+    ═══════════════════════════════ */
+    @media (max-width: 900px) {
+      /* Mobile Menu System */
+      .mobile-menu-btn { display: block; }
+
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: 0; /* Slide from right */
+        height: 100vh;
+        width: 100%; /* Full screen overlay */
+        background: var(--white);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+        transform: translateX(100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1001; /* Behind logo/btn if desired, or cover them. Here: behind logo/btn */
+        margin-left: 0; /* Reset desktop margin */
+        padding: 40px;
+      }
+      
+      .nav-menu.active {
+        transform: translateX(0);
+      }
+
+      .nav-links { flex-direction: column; align-items: center; gap: 24px; font-size: 1.2rem; }
+      .nav-actions { flex-direction: column; }
+
+      /* Hamburger Animation */
+      .mobile-menu-btn.active .bar:nth-child(2) { opacity: 0; }
+      .mobile-menu-btn.active .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .mobile-menu-btn.active .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+      /* Existing Layout Fixes (Preserved) */
+      .hero-grid { grid-template-columns: 1fr; }
+      .sidebar-list { border-left: none; padding-left: 0; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 40px; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .editor-item { grid-template-columns: 1fr; gap: 20px; }
+      .editor-thumb { order: -1; height: 200px; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links, .nav-actions { display: flex; /* Ensure they aren't hidden by old CSS */ }
+      /* Note: We rely on .nav-menu transform logic now, not display:none */
+      
+      .grid-3 { grid-template-columns: 1fr; }
+      .hero-card-lg h1 { font-size: 2rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo">Veritas</div>
+      
+      <!-- Hamburger Toggle -->
+      <button class="mobile-menu-btn">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <!-- Wrapped Links & Actions -->
+      <div class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#">Theology</a></li>
+          <li><a href="#">Culture</a></li>
+          <li><a href="#">Scripture</a></li>
+          <li><a href="#">Church History</a></li>
+          <li><a href="#">Podcasts</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="#" style="font-size:0.9rem; font-weight:600; color:var(--ink);">Log In</a>
+          <a href="#" class="donate-btn">Partner With Us</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        
+        <article class="hero-card-lg">
+          <div class="hero-image-container">
+            <div class="ph ph-hero">Image: A quiet study with open Bible</div>
+          </div>
+          <div>
+            <span class="tag">Featured Essay</span>
+            <h1>Faith in the Secular Age: maintaining a robust witness in a post-Christian world</h1>
+            <p>How the modern church can faithfully engage with skepticism without compromising the core tenets of the Gospel.</p>
+            <div style="margin-top: 20px;" class="meta">
+              <span>By Dr. Thomas Keller</span>
+              <span class="meta-sep"></span>
+              <span>12 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="sidebar-list">
+          <div class="sidebar-header">Trending Discussions</div>
+          
+          <article class="sidebar-card">
+            <span class="tag" style="background:transparent; padding:0; color:#888; margin-bottom:4px;">Apologetics</span>
+            <h3><a href="#">The Historical Reliability of the Gospels</a></h3>
+            <div class="meta">Jan 28 • 8 min</div>
+          </article>
+          
+          <article class="sidebar-card">
+            <span class="tag" style="background:transparent; padding:0; color:#888; margin-bottom:4px;">Discipleship</span>
+            <h3><a href="#">Why Community Groups Matter More Than Ever</a></h3>
+            <div class="meta">Jan 26 • 5 min</div>
+          </article>
+          
+          <article class="sidebar-card">
+            <span class="tag" style="background:transparent; padding:0; color:#888; margin-bottom:4px;">Theology</span>
+            <h3><a href="#">Understanding "Sola Gratia" in Modern Context</a></h3>
+            <div class="meta">Jan 24 • 15 min</div>
+          </article>
+          
+          <article class="sidebar-card">
+            <span class="tag" style="background:transparent; padding:0; color:#888; margin-bottom:4px;">Theology</span>
+            <h3><a href="#">Understanding "Sola Gratia" in Modern Context</a></h3>
+            <div class="meta">Jan 24 • 15 min</div>
+          </article>
+          
+          <article class="sidebar-card">
+            <span class="tag" style="background:transparent; padding:0; color:#888; margin-bottom:4px;">Theology</span>
+            <h3><a href="#">Understanding "Sola Gratia" in Modern Context</a></h3>
+            <div class="meta">Jan 24 • 15 min</div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-spacing">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="h-section">Christian Living</h2>
+        <a href="#" class="link-arrow">Browse All Topics <span style="font-size:1.2em;">&rarr;</span></a>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-img"><div class="ph ph-1"></div></div>
+          <div class="card-body">
+            <span class="tag">Vocation</span>
+            <h3 class="card-title"><a href="#">Glorifying God in the Workplace</a></h3>
+            <p class="card-excerpt">Work is not a curse, but a calling. Rediscovering the theology of labor.</p>
+            <div class="meta">By Sarah Miller</div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-img"><div class="ph ph-2"></div></div>
+          <div class="card-body">
+            <span class="tag">Family</span>
+            <h3 class="card-title"><a href="#">Family Worship: A Practical Guide</a></h3>
+            <p class="card-excerpt">Simple rhythms for reading scripture and praying with your children.</p>
+            <div class="meta">By David Chang</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img"><div class="ph ph-3"></div></div>
+          <div class="card-body">
+            <span class="tag">Missions</span>
+            <h3 class="card-title"><a href="#">The Unreached Peoples of 2026</a></h3>
+            <p class="card-excerpt">A look at the state of global missions and where the need is greatest.</p>
+            <div class="meta">By Mark Driscoll</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="scripture-section">
+    <div class="container">
+      <p class="verse-text">"For I am not ashamed of the gospel, for it is the power of God for salvation to everyone who believes."</p>
+      <div class="verse-ref">— Romans 1:16</div>
+    </div>
+  </section>
+
+  <section class="section-spacing">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="h-section">Deep Dives</h2>
+      </div>
+
+      <div class="editor-list">
+        <article class="editor-item">
+          <div class="editor-thumb"><div class="ph ph-1"></div></div>
+          <div class="editor-content">
+            <span class="tag">Biblical Studies</span>
+            <h3><a href="#">The Suffering Servant: Tracing Isaiah 53 Through the New Testament</a></h3>
+            <p>An in-depth analysis of how the early church understood the prophecies of Isaiah in light of the resurrection.</p>
+            <div class="meta">By Dr. Elizabeth Moore • 20 min read</div>
+          </div>
+        </article>
+
+        <article class="editor-item">
+          <div class="editor-thumb"><div class="ph ph-3"></div></div>
+          <div class="editor-content">
+            <span class="tag">Book Review</span>
+            <h3><a href="#">Review: "The Cost of Discipleship" Revisited</a></h3>
+            <p>Bonhoeffer's classic work challenges comfortable Christianity. Is his message still being heard today?</p>
+            <div class="meta">By Jonathan Edwards Jr. • 12 min read</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter-section">
+    <div class="container">
+      <h3 style="font-size:2rem; font-family:var(--font-serif); color:var(--ink); margin-bottom:16px;">Gospel-Centered Content, Weekly.</h3>
+      <p>Join 25,000+ subscribers receiving theological essays and ministry resources.</p>
+      <form class="input-group">
+        <input type="email" placeholder="Your email address">
+        <button>Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo" style="color:white; font-size:1.4rem;">Veritas</div>
+          <p>Equipping the saints for the work of ministry, for building up the body of Christ.</p>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#">Articles</a></li>
+            <li><a href="#">Sermons</a></li>
+            <li><a href="#">Study Guides</a></li>
+            <li><a href="#">Events</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="#">Our Mission</a></li>
+            <li><a href="#">Statement of Faith</a></li>
+            <li><a href="#">Leadership</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:24px; color:rgba(255,255,255,0.4); font-size:0.8rem;">
+        <span>&copy; 2026 Veritas Ministries. All rights reserved. Soli Deo Gloria.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.querySelector('.mobile-menu-btn');
+    const navMenu = document.querySelector('.nav-menu');
+
+    menuBtn.addEventListener('click', () => {
+      menuBtn.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>
