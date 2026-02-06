@@ -83,3 +83,4 @@ function evangelical_reading_time() {
         $minutes
     );
 }
+
