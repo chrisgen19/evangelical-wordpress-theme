@@ -1,0 +1,30 @@
+@use 'variables' as *;
+
+.comments-area {
+    margin-top: 40px;
+}
+
+.comments-title {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+.comment-list {
+    list-style: none;
+}
+
+.comment-body {
+    padding: 15px;
+    margin-bottom: 15px;
+    background: $color-bg-light;
+    border-radius: 4px;
+}
+
+.comment-author .fn {
+    font-weight: bold;
+}
+
+.comment-metadata {
+    font-size: 0.8rem;
+    color: $color-text-light;
+}

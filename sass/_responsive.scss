@@ -1,0 +1,22 @@
+@use 'variables' as *;
+
+@media (max-width: $breakpoint-tablet) {
+    .site-header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .main-navigation ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .site-content {
+        flex-direction: column;
+    }
+
+    .widget-area {
+        width: 100%;
+    }
+}

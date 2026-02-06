@@ -1,4 +1,4 @@
-/*
+/*!
 Theme Name: Evangelical
 Theme URI:
 Author: CDiomampo
@@ -9,289 +9,260 @@ License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: evangelical
 */
-
-/* === Reset & Base === */
-*, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    color: #333;
-    background-color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  background-color: #fff;
 }
 
 a {
-    color: #0073aa;
-    text-decoration: none;
+  color: #0073aa;
+  text-decoration: none;
 }
-
 a:hover {
-    color: #005177;
-    text-decoration: underline;
+  color: #005177;
+  text-decoration: underline;
 }
 
 img {
-    max-width: 100%;
-    height: auto;
+  max-width: 100%;
+  height: auto;
 }
 
-/* === Layout === */
 .site {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 .site-content {
-    flex: 1;
-    max-width: 1200px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 30px 20px;
-    display: flex;
-    gap: 30px;
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 30px 20px;
+  display: flex;
+  gap: 30px;
 }
 
 .content-area {
-    flex: 1;
+  flex: 1;
 }
 
-/* === Header === */
 .site-header {
-    background-color: #2c3e50;
-    color: #fff;
-    padding: 20px 0;
+  background-color: #2c3e50;
+  color: #fff;
+  padding: 20px 0;
 }
-
 .site-header .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .site-branding .site-title {
-    font-size: 1.8rem;
-    margin: 0;
+  font-size: 1.8rem;
+  margin: 0;
 }
-
 .site-branding .site-title a {
-    color: #fff;
-    text-decoration: none;
+  color: #fff;
+  text-decoration: none;
 }
-
 .site-branding .site-description {
-    font-size: 0.9rem;
-    color: #bdc3c7;
-    margin-top: 4px;
+  font-size: 0.9rem;
+  color: #bdc3c7;
+  margin-top: 4px;
 }
 
-/* === Navigation === */
 .main-navigation ul {
-    list-style: none;
-    display: flex;
-    gap: 20px;
+  list-style: none;
+  display: flex;
+  gap: 20px;
 }
-
 .main-navigation a {
-    color: #ecf0f1;
-    font-size: 0.95rem;
-    padding: 5px 0;
+  color: #ecf0f1;
+  font-size: 0.95rem;
+  padding: 5px 0;
 }
-
 .main-navigation a:hover {
-    color: #fff;
-    text-decoration: none;
-    border-bottom: 2px solid #fff;
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 2px solid #fff;
 }
 
-/* === Posts === */
 article.post,
 article.page {
-    margin-bottom: 40px;
-    padding-bottom: 40px;
-    border-bottom: 1px solid #eee;
+  margin-bottom: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #eee;
 }
-
-article:last-of-type {
-    border-bottom: none;
+article.post:last-of-type,
+article.page:last-of-type {
+  border-bottom: none;
 }
 
 .entry-header .entry-title {
-    font-size: 1.8rem;
-    margin-bottom: 10px;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
 }
-
 .entry-header .entry-title a {
-    color: #2c3e50;
+  color: #2c3e50;
 }
-
 .entry-header .entry-title a:hover {
-    color: #0073aa;
+  color: #0073aa;
 }
 
 .entry-meta {
-    font-size: 0.85rem;
-    color: #777;
-    margin-bottom: 15px;
+  font-size: 0.85rem;
+  color: #777;
+  margin-bottom: 15px;
 }
-
 .entry-meta a {
-    color: #555;
+  color: #555;
 }
 
 .entry-content {
-    margin-bottom: 15px;
+  margin-bottom: 15px;
 }
-
 .entry-content p {
-    margin-bottom: 1em;
+  margin-bottom: 1em;
 }
 
 .entry-footer {
-    font-size: 0.85rem;
-    color: #777;
+  font-size: 0.85rem;
+  color: #777;
 }
 
 .read-more {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 8px 16px;
-    background-color: #2c3e50;
-    color: #fff;
-    border-radius: 3px;
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 16px;
+  background-color: #2c3e50;
+  color: #fff;
+  border-radius: 3px;
 }
-
 .read-more:hover {
-    background-color: #1a252f;
-    color: #fff;
-    text-decoration: none;
+  background-color: #1a252f;
+  color: #fff;
+  text-decoration: none;
 }
 
-/* === Sidebar === */
+.pagination {
+  margin-top: 30px;
+  text-align: center;
+}
+.pagination .page-numbers {
+  display: inline-block;
+  padding: 8px 14px;
+  margin: 0 3px;
+  background: #f0f0f0;
+  border-radius: 3px;
+}
+.pagination .page-numbers.current {
+  background: #2c3e50;
+  color: #fff;
+}
+
+.error-404 {
+  text-align: center;
+  padding: 60px 20px;
+}
+.error-404 .page-title {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
 .widget-area {
-    width: 300px;
-    flex-shrink: 0;
+  width: 300px;
+  flex-shrink: 0;
 }
 
 .widget {
-    margin-bottom: 30px;
+  margin-bottom: 30px;
 }
 
 .widget-title {
-    font-size: 1.1rem;
-    margin-bottom: 10px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid #2c3e50;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #2c3e50;
 }
 
 .widget ul {
-    list-style: none;
+  list-style: none;
 }
-
 .widget ul li {
-    padding: 5px 0;
-    border-bottom: 1px solid #eee;
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
 }
 
-/* === Footer === */
 .site-footer {
-    background-color: #2c3e50;
-    color: #ecf0f1;
-    text-align: center;
-    padding: 20px;
-    font-size: 0.9rem;
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
 }
-
 .site-footer a {
-    color: #ecf0f1;
+  color: #ecf0f1;
 }
 
-/* === Comments === */
 .comments-area {
-    margin-top: 40px;
+  margin-top: 40px;
 }
 
 .comments-title {
-    font-size: 1.4rem;
-    margin-bottom: 20px;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
 }
 
 .comment-list {
-    list-style: none;
+  list-style: none;
 }
 
 .comment-body {
-    padding: 15px;
-    margin-bottom: 15px;
-    background: #f9f9f9;
-    border-radius: 4px;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: #f9f9f9;
+  border-radius: 4px;
 }
 
 .comment-author .fn {
-    font-weight: bold;
+  font-weight: bold;
 }
 
 .comment-metadata {
-    font-size: 0.8rem;
-    color: #777;
+  font-size: 0.8rem;
+  color: #777;
 }
 
-/* === Pagination === */
-.pagination {
-    margin-top: 30px;
-    text-align: center;
-}
-
-.pagination .page-numbers {
-    display: inline-block;
-    padding: 8px 14px;
-    margin: 0 3px;
-    background: #f0f0f0;
-    border-radius: 3px;
-}
-
-.pagination .page-numbers.current {
-    background: #2c3e50;
-    color: #fff;
-}
-
-/* === 404 === */
-.error-404 {
-    text-align: center;
-    padding: 60px 20px;
-}
-
-.error-404 .page-title {
-    font-size: 2rem;
-    margin-bottom: 20px;
-}
-
-/* === Responsive === */
 @media (max-width: 768px) {
-    .site-header .container {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .main-navigation ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        margin-top: 10px;
-    }
-
-    .site-content {
-        flex-direction: column;
-    }
-
-    .widget-area {
-        width: 100%;
-    }
+  .site-header .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .main-navigation ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .site-content {
+    flex-direction: column;
+  }
+  .widget-area {
+    width: 100%;
+  }
 }

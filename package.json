@@ -1,0 +1,25 @@
+{
+  "name": "evangelical",
+  "version": "1.0.0",
+  "description": "A simple, clean WordPress theme.",
+  "main": "index.js",
+  "scripts": {
+    "sass:build": "sass sass/style.scss:style.css --style=expanded --no-source-map",
+    "sass:watch": "sass --watch sass/style.scss:style.css --style=expanded --no-source-map"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chrisgen19/evangelical-wordpress-theme.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/chrisgen19/evangelical-wordpress-theme/issues"
+  },
+  "homepage": "https://github.com/chrisgen19/evangelical-wordpress-theme#readme",
+  "devDependencies": {
+    "sass": "^1.97.3"
+  }
+}

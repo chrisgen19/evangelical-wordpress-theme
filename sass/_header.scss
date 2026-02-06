@@ -1,0 +1,54 @@
+@use 'variables' as *;
+
+.site-header {
+    background-color: $color-primary;
+    color: $color-white;
+    padding: 20px 0;
+
+    .container {
+        max-width: $container-max-width;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.site-branding {
+    .site-title {
+        font-size: 1.8rem;
+        margin: 0;
+
+        a {
+            color: $color-white;
+            text-decoration: none;
+        }
+    }
+
+    .site-description {
+        font-size: 0.9rem;
+        color: $color-description;
+        margin-top: 4px;
+    }
+}
+
+.main-navigation {
+    ul {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+    }
+
+    a {
+        color: $color-light-gray;
+        font-size: 0.95rem;
+        padding: 5px 0;
+
+        &:hover {
+            color: $color-white;
+            text-decoration: none;
+            border-bottom: 2px solid $color-white;
+        }
+    }
+}

@@ -1,0 +1,26 @@
+@use 'variables' as *;
+
+.widget-area {
+    width: $sidebar-width;
+    flex-shrink: 0;
+}
+
+.widget {
+    margin-bottom: 30px;
+}
+
+.widget-title {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid $color-primary;
+}
+
+.widget ul {
+    list-style: none;
+
+    li {
+        padding: 5px 0;
+        border-bottom: 1px solid $color-border;
+    }
+}
