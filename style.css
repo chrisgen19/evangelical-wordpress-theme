@@ -409,7 +409,7 @@ img {
   color: #2C3E50;
 }
 .editor-content p {
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   color: #4A5568;
   margin-bottom: 16px;
   max-width: 90%;
@@ -463,7 +463,7 @@ article.page:last-of-type {
 
 .entry-content {
   margin-bottom: 15px;
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   line-height: 1.7;
 }
 .entry-content p {
